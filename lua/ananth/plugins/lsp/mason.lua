@@ -55,8 +55,8 @@ return {
 				},
 			})
 
-			-- Installed via `npm install -g @typescript/native-preview`, not Mason
-			vim.lsp.config("tsgo", {
+			-- TypeScript 7 native tsc (resolved from the project's node_modules), not Mason
+			vim.lsp.config("tsc", {
 				settings = {
 					typescript = {
 						inlayHints = {
@@ -73,7 +73,7 @@ return {
 					},
 				},
 			})
-			vim.lsp.enable("tsgo")
+			vim.lsp.enable("tsc")
 
 			-- sourcekit-lsp is bundled with Xcode and cannot be installed via Mason
 			-- Restrict to Swift only; otherwise it claims C/C++/objc and races with clangd
