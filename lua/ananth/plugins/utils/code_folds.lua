@@ -8,7 +8,7 @@ function M.update_ranges(bufnr)
   local client = vim.lsp.get_clients({ bufnr = bufnr, method = "textDocument/foldingRange" })[1]
   if not client then return end
 
-  local params = { textDocument = { uri = vim.uri_from_bufnr(bufnr) } }
+  local params = { textDocument = { uri = vim.uri.from_buf(bufnr) } }
   local tick = vim.b[bufnr].changedtick
 
   client:request("textDocument/foldingRange", params, function(err, ranges)
