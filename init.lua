@@ -15,7 +15,7 @@ vim.opt.timeoutlen = 300 -- Time to wait for mapped sequence (ms)
 vim.opt.ttimeoutlen = 10 -- Time to wait for key code sequence (ms)
 
 -- yank highlight
-vim.api.nvim_create_autocmd("textyankpost", {
+vim.api.nvim_create_autocmd("TextYankPost", {
 	group = vim.api.nvim_create_augroup("highlight_yank", {}),
 	desc = "hightlight selection on yank",
 	pattern = "*",
