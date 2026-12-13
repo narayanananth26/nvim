@@ -24,6 +24,10 @@ vim.keymap.set("n", "<leader>P", '"+P')
 -- clear search highlight (using <leader><CR> instead of <Esc><Esc> to avoid ESC delay)
 vim.keymap.set("n", "<leader><CR>", "<cmd>nohlsearch<CR>", { silent = true, desc = "Clear search highlight" })
 
+vim.keymap.set("n", "<Esc>", function()
+	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Clear multicursors" })
+
 -- move between windows
 vim.keymap.set("n", "<C-h>", "<C-w>h")
 vim.keymap.set("n", "<C-j>", "<C-w>j")
