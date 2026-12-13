@@ -1,4 +1,6 @@
 vim.o.termguicolors = true
+-- oil is the directory browser
+vim.g.loaded_nvim_dir_plugin = 1
 require("ananth")
 
 vim.o.number = true
